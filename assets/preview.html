@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DSH 潮汐玻璃 · 交互音效试听</title>
+<style>
+  :root { color-scheme: light dark; --ink: #12312d; --paper: #eef8f5; --card: #ffffffcc; --accent: #0d9488; }
+  @media (prefers-color-scheme: dark) { :root { --ink: #d8f3ee; --paper: #0d1f1c; --card: #14302bd9; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 34px 20px 50px; background: radial-gradient(circle at 20% 0%, #b9ece1 0, transparent 42%), var(--paper); color: var(--ink); font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif; }
+  main { max-width: 880px; margin: 0 auto; }
+  h1 { margin: 0; font-size: 27px; letter-spacing: .02em; }
+  .sub { opacity: .72; margin: 8px 0 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+  button.sound { text-align: left; padding: 15px 16px; border-radius: 18px; border: 1px solid #2c8b7d33; background: var(--card); color: inherit; cursor: pointer; font: inherit; display: flex; align-items: center; gap: 12px; transition: transform .12s ease, border-color .12s ease; }
+  button.sound:hover { transform: translateY(-2px); border-color: var(--accent); }
+  button.sound:active { transform: scale(.985); }
+  .glyph { width: 40px; height: 40px; flex: none; border-radius: 50%; display: grid; place-items: center; background: #0d94881f; font-size: 20px; }
+  .name { font-weight: 650; font-size: 15px; }
+  .desc { opacity: .7; font-size: 12px; margin-top: 3px; }
+  .ms { margin-left: auto; opacity: .5; font-size: 11px; font-variant-numeric: tabular-nums; }
+  .playall { margin-top: 22px; padding: 11px 18px; border-radius: 999px; border: 1px solid var(--accent); background: transparent; color: inherit; font: inherit; cursor: pointer; }
+  footer { margin-top: 26px; opacity: .55; font-size: 12px; }
+</style>
+<main>
+  <h1>DSH 潮汐玻璃</h1>
+  <div class="sub">一套玻璃马林巴与水泡气质的交互音效 · 点击卡片单独试听</div>
+  <div class="grid">
+    <button class="sound" data-src="assets/tap.wav"><span class="glyph">·</span><span><span class="name">tap</span><div class="desc">轻触交互元素</div></span><span class="ms">85 ms</span></button>
+    <button class="sound" data-src="assets/toggle.wav"><span class="glyph">◐</span><span><span class="name">toggle</span><div class="desc">开关、复制、模式切换</div></span><span class="ms">175 ms</span></button>
+    <button class="sound" data-src="assets/send.wav"><span class="glyph">➤</span><span><span class="name">send</span><div class="desc">发送消息</div></span><span class="ms">440 ms</span></button>
+    <button class="sound" data-src="assets/think.wav"><span class="glyph">…</span><span><span class="name">think</span><div class="desc">模型开始思考</div></span><span class="ms">285 ms</span></button>
+    <button class="sound" data-src="assets/cancel.wav"><span class="glyph">×</span><span><span class="name">cancel</span><div class="desc">取消或停止</div></span><span class="ms">390 ms</span></button>
+    <button class="sound" data-src="assets/done.wav"><span class="glyph">✓</span><span><span class="name">done</span><div class="desc">一轮完成</div></span><span class="ms">1240 ms</span></button>
+    <button class="sound" data-src="assets/notify.wav"><span class="glyph">!</span><span><span class="name">notify</span><div class="desc">等待审批或提问</div></span><span class="ms">1340 ms</span></button>
+    <button class="sound" data-src="assets/error.wav"><span class="glyph">!</span><span><span class="name">error</span><div class="desc">一轮执行失败</div></span><span class="ms">860 ms</span></button>
+    <button class="sound" data-src="assets/startup.wav"><span class="glyph">♪</span><span><span class="name">startup</span><div class="desc">开场动机（试听用）</div></span><span class="ms">1500 ms</span></button>
+  </div>
+  <button class="playall" id="playall">▶ 连续试听整组</button>
+  <footer>全部声音由脚本合成，可自由用于本机 DSH 界面 · 32 kHz / 16-bit mono WAV</footer>
+</main>
+<script>
+const cards = [...document.querySelectorAll('button.sound')];
+cards.forEach(card => card.addEventListener('click', () => {
+  const audio = new Audio(card.dataset.src);
+  audio.volume = 0.8;
+  audio.play();
+}));
+document.getElementById('playall').addEventListener('click', async () => {
+  for (const card of cards) {
+    const audio = new Audio(card.dataset.src);
+    audio.volume = 0.8;
+    await audio.play();
+    await new Promise(resolve => audio.addEventListener('ended', resolve, { once: true }));
+    await new Promise(resolve => setTimeout(resolve, 90));
+  }
+});
+</script>
+</html>

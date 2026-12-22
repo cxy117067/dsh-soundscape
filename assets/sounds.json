@@ -1,0 +1,97 @@
+{
+  "name": "Tidal Glass",
+  "theme": "DSH 潮汐玻璃",
+  "sample_rate": 32000,
+  "sounds": {
+    "tap": {
+      "file": "assets/tap.wav",
+      "duration_ms": 85,
+      "sample_rate": 32000,
+      "channels": 1,
+      "peak": 0.88,
+      "rms_db": -14.8,
+      "description": "轻触交互元素",
+      "bytes": 5484
+    },
+    "toggle": {
+      "file": "assets/toggle.wav",
+      "duration_ms": 175,
+      "sample_rate": 32000,
+      "channels": 1,
+      "peak": 0.82,
+      "rms_db": -16.4,
+      "description": "开关、复制、模式切换",
+      "bytes": 11244
+    },
+    "send": {
+      "file": "assets/send.wav",
+      "duration_ms": 440,
+      "sample_rate": 32000,
+      "channels": 1,
+      "peak": 0.84,
+      "rms_db": -13.2,
+      "description": "发送消息",
+      "bytes": 28204
+    },
+    "think": {
+      "file": "assets/think.wav",
+      "duration_ms": 285,
+      "sample_rate": 32000,
+      "channels": 1,
+      "peak": 0.76,
+      "rms_db": -12.0,
+      "description": "模型开始思考",
+      "bytes": 18284
+    },
+    "cancel": {
+      "file": "assets/cancel.wav",
+      "duration_ms": 390,
+      "sample_rate": 32000,
+      "channels": 1,
+      "peak": 0.8,
+      "rms_db": -12.8,
+      "description": "取消或停止",
+      "bytes": 25004
+    },
+    "done": {
+      "file": "assets/done.wav",
+      "duration_ms": 1240,
+      "sample_rate": 32000,
+      "channels": 1,
+      "peak": 0.9,
+      "rms_db": -16.2,
+      "description": "一轮完成",
+      "bytes": 79404
+    },
+    "notify": {
+      "file": "assets/notify.wav",
+      "duration_ms": 1340,
+      "sample_rate": 32000,
+      "channels": 1,
+      "peak": 0.86,
+      "rms_db": -16.6,
+      "description": "等待审批或提问",
+      "bytes": 85804
+    },
+    "error": {
+      "file": "assets/error.wav",
+      "duration_ms": 860,
+      "sample_rate": 32000,
+      "channels": 1,
+      "peak": 0.8,
+      "rms_db": -15.3,
+      "description": "一轮执行失败",
+      "bytes": 55084
+    },
+    "startup": {
+      "file": "assets/startup.wav",
+      "duration_ms": 1500,
+      "sample_rate": 32000,
+      "channels": 1,
+      "peak": 0.88,
+      "rms_db": -15.1,
+      "description": "开场动机（试听用）",
+      "bytes": 96044
+    }
+  }
+}

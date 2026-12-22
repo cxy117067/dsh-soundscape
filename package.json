@@ -1,0 +1,41 @@
+{
+  "name": "@local/dsh-soundscape",
+  "version": "1.0.0",
+  "description": "DSH 潮汐玻璃 · 一套合成玻璃马林巴与水泡气质的交互音效",
+  "type": "module",
+  "main": "index.js",
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "icon.svg",
+    "locale",
+    "docs",
+    "assets",
+    "scripts",
+    "src"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-session-status"
+      ]
+    }
+  }
+}
