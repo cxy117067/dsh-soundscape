@@ -37,7 +37,7 @@
 
 便携发布物是 `dist/dsh-soundscape-1.0.0.tgz`（npm 风格 tarball）。在 DSH 会话里用 `plugin_manager` 的 `install_bundle` 指向该文件即可安装；开发时也可以直接指向本目录。
 
-- 要求：`engines.dsh` 为 `^0.3.0-rc.4`，即 DSH 0.3.0-rc.4 或兼容的 0.3.x。
+- DSH 版本：适配全部版本，不限制版本号。`package.json` 不声明 `engines.dsh`，也没有 DSH 的 `peerDependencies`，按 DSH 的规则任意版本都会放行加载。
 - 纯客户端 bundle，无安装脚本、无第三方依赖、无需联网或构建；解包后的目录也可直接安装。
 - 卸载：在插件页移除 `@local/dsh-soundscape` bundle。
 - 装好后切回对话页，输入区附近会出现 `♪` 音效控制条；如果刚改过 bundle，按 `Ctrl+R` 刷新窗口。第一次点页面任意位置或按钮时解锁音频。
@@ -56,7 +56,7 @@
 npm pack --pack-destination dist
 ```
 
-DSH 读取的是包内 `package.json` 的 `files` 列表；`engines.dsh` 与 `dsh.bundle.patch` 也在其中。
+DSH 读取的是包内 `package.json` 的 `files` 列表；`dsh.bundle.patch` 等入口字段也在其中。
 
 ## 重新生成
 

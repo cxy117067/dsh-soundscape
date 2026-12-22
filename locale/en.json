@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Tidal Glass soundscape",
-    "description": "Plays a synthesized glass-marimba and water-drop sound palette for DSH interactions. A ♪ bar beside the composer mutes, sets volume, and cycles all nine sounds; button taps, toggles, send, running, completion, failure, approvals, and background-session notices play automatically. Everything is embedded offline; click the page once to unlock audio on first use. Requires DSH 0.3.0-rc.4 or a compatible 0.3 release.",
+    "description": "Plays a synthesized glass-marimba and water-drop sound palette for DSH interactions. A ♪ bar beside the composer mutes, sets volume, and cycles all nine sounds; button taps, toggles, send, running, completion, failure, approvals, and background-session notices play automatically. Everything is embedded offline; click the page once to unlock audio on first use. No DSH version restriction; compatible with all DSH versions.",
     "detail": "docs/DETAIL.md"
   }
 }

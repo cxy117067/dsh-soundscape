@@ -4,9 +4,6 @@
   "description": "DSH 潮汐玻璃 · 一套合成玻璃马林巴与水泡气质的交互音效",
   "type": "module",
   "main": "index.js",
-  "engines": {
-    "dsh": "^0.3.0-rc.4"
-  },
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
